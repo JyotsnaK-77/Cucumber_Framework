@@ -1,0 +1,62 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>Cucumber_Automation</groupId>
+  <artifactId>Cucumber_Framework</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <properties>
+  <maven.compiler.release>21</maven.compiler.release>
+  <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  <cucumber.version>7.34.9</cucumber.version>
+  </properties>
+  
+  <dependencies>
+ <!---Selenium-->
+  <dependency>
+   <groupId>org.seleniumhq.selenium</groupId>
+   <artifactId>selenium-java</artifactId>
+   <version>4.54.0</version>
+  </dependency>
+  <!--TestNG-->
+  <dependency>
+   <groupId>org.testng</groupId>
+   <artifactId>testng</artifactId>
+   <version>7.11.0</version>
+  </dependency>
+  <!---Cucumber TestNG-->
+  <dependency>
+  <groupId>io.cucumber</groupId>
+  <artifactId>cucumber-testng</artifactId>
+  <version>${cucumber.version}</version>
+  <scope>test</scope>
+  </dependency>
+  <!--Cucumber Java-->
+   <dependency>
+  <groupId>io.cucumber</groupId>
+  <artifactId>cucumber-java</artifactId>
+  <version>${cucumber.version}</version>
+  <scope>test</scope>
+  </dependency> 
+  </dependencies>
+  <build>
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                
+                    <suiteXmlFiles>
+                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                    </suiteXmlFiles>                
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
